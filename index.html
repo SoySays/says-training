@@ -205,7 +205,7 @@ function obR(anim){
  else if(qi==3){t=B('¿Cuánto tiempo puedes dedicar a cada entrenamiento?','How long can you train each session?');ok=!!A.min;b='<div class="grid2">'+[10,15,20,30,45,60].map(v=>`<button class="opt${A.min==v?' on':''}" onclick="pick('min',${v})">${v} min</button>`).join('')+'</div>'}
  else if(qi==4){t=B('¿Cuánto tiempo quieres seguir el programa?','How long do you want to follow the program?');ok=!!A.months;b='<div class="grid2">'+[1,2,3,5].map(v=>`<button class="opt${A.months==v?' on':''}" onclick="pick('months',${v})" style="padding:28px 10px">${v}<br>${B(v>1?'meses':'mes',v>1?'months':'month')}</button>`).join('')+'</div>'}
  else{t=B('¿Cuál es tu edad?','How old are you?');b=`<div class="big" id="av" style="margin-top:30px">${A.age}</div><input type="range" min="10" max="80" value="${A.age}" oninput="A.age=+this.value;$('#av').textContent=A.age">`}
- $('#view').innerHTML=`<div class="obw ${anim?'in':''}"><div class="row mu"><small>${qi+1} / 6</small><small>SAYS TRAINING</small></div><div class="bar" style="margin:8px 0 26px"><i style="width:${(qi+1)/6*100}%"></i></div><h1 style="font-size:30px">${t}</h1>${b}<div class="sp"></div><div class="two"><button class="btn g" onclick="obGo(-1)" ${qi==0?'disabled':''}>${B('Regresar','Back')}</button><button class="btn" onclick="obGo(1)" ${ok?'':'disabled'}>${B('Continuar','Continue')}</button></div></div>`;
+ $('#view').innerHTML=`<div class="obw ${anim?'in':''}"><div class="row mu"><small>${qi+1} / 6</small><button onclick="outGo()" style="background:none;border:0;color:var(--mu);font:600 14px Rajdhani,sans-serif;text-decoration:underline">${B('Cerrar sesión','Log out')}</button></div><div class="bar" style="margin:8px 0 26px"><i style="width:${(qi+1)/6*100}%"></i></div><h1 style="font-size:30px">${t}</h1>${b}<div class="sp"></div><div class="two"><button class="btn g" onclick="obGo(-1)" ${qi==0?'disabled':''}>${B('Regresar','Back')}</button><button class="btn" onclick="obGo(1)" ${ok?'':'disabled'}>${B('Continuar','Continue')}</button></div></div>`;
  var on=$('.chip.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'})}
 function obGo(d){qi+=d;if(qi>5)return obEnd();obR(1)}
 function obEnd(){
@@ -278,7 +278,7 @@ R.notif=function(){return OP(sub(B('Notificaciones','Notifications'))+swRow(B('R
 function tgN(){S.notif=S.notif?0:1;try{if(S.notif&&window.Notification&&Notification.permission=='default')Notification.requestPermission()}catch(e){}save();go('notif')}
 R.sound=function(){return OP(sub(B('Sonido','Sound'))+swRow(B('Sonidos de la aplicación','App sounds'),'sound',"S.sound=S.sound?0:1;save();beep(660);go('sound')"))};
 R.lang=function(){var o=(k,n)=>`<button class="opt${S.lang==k?' on':''}" onclick="S.lang='${k}';save();document.documentElement.lang='${k}';drR();go('lang')">${n}</button>`;return OP(sub(B('Idioma','Language'))+o('es','Español')+o('en','English'))};
-R.about=function(){return OP(sub(B('Acerca de','About'))+`<div class="card"><h2 style="color:var(--ac)">SAYS TRAINING</h2><p class="mu">${B('Versión 1.0 · Nombre provisional.','Version 1.0 · Provisional name.')}</p><p>${B('Entrenamientos en casa, sin equipo, con progresión gradual y días de descanso. No promete resultados corporales específicos. Si tienes dudas de salud, consulta a un profesional.','Home workouts, no equipment, with gradual progression and rest days. It does not promise specific body results. If you have health concerns, consult a professional.')}</p></div>`)};
+R.about=function(){return OP(sub(B('Acerca de','About'))+`<div class="card"><h2 style="color:var(--ac)">SAYS TRAINING</h2><p class="mu">${B('Versión 1.0','Version 1.0')}</p><p>${B('Entrenamientos en casa, sin equipo, con progresión gradual y días de descanso. No promete resultados corporales específicos. Si tienes dudas de salud, consulta a un profesional.','Home workouts, no equipment, with gradual progression and rest days. It does not promise specific body results. If you have health concerns, consult a professional.')}</p></div>`)};
 
 /* ================= ENTRENAMIENTO ================= */
 var W=null,TM=null;
@@ -331,7 +331,7 @@ function loginR(){
 <button class="btn" onclick="loginGo()">${up?B('Crear cuenta','Sign up'):B('Entrar','Log in')}</button>
 <button class="btn g" style="margin-top:10px" onclick="lgMode=lgMode=='in'?'up':'in';loginR()">${up?B('Ya tengo cuenta','I have an account'):B('Crear una cuenta','Create an account')}</button>
 <div class="row mu" style="margin:20px 0"><hr style="flex:1;border:0;border-top:1px solid var(--bd)">${B('o','or')}<hr style="flex:1;border:0;border-top:1px solid var(--bd)"></div>
-<button class="btn g" style="display:flex;gap:10px;align-items:center;justify-content:center" onclick="googleGo()"><b style="font:700 24px Arial,sans-serif;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);-webkit-background-clip:text;background-clip:text;color:transparent">G</b>${B('Iniciar con Google','Continue with Google')}</button></div>`}
+<button class="btn g" style="display:flex;gap:10px;align-items:center;justify-content:center" onclick="googleGo()"><b style="font:700 24px Arial,sans-serif;background:conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0);-webkit-background-clip:text;background-clip:text;color:transparent">G</b>${B('Iniciar con Google','Continue with Google')}</button></div>`;if(gcid())gLoad()}
 async function loginGo(){
  var u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value,e=$('#le');
  if(u.length<3||p.length<4){e.textContent=B('Usuario: mínimo 3 caracteres. Contraseña: mínimo 4.','Username: min 3 characters. Password: min 4.');return}
@@ -340,11 +340,27 @@ async function loginGo(){
  else if(AU.users[u]!==h){e.textContent=B('Usuario o contraseña incorrectos.','Wrong username or password.');return}
  enter('u:'+u,u)} /* con usuario y contraseña NO se recuerda la sesión: se pide siempre */
 function googleOk(id,name){AU.g={id:id,name:name};saveAu();enter('g:'+id,name)} /* con Google SÍ se recuerda */
+function gcid(){try{return GOOGLE_CLIENT_ID||localStorage.getItem('says_gcid')||''}catch(e){return GOOGLE_CLIENT_ID}}
+var gTC=null;
+function gLoad(cb){
+ if(window.google&&google.accounts&&google.accounts.oauth2){if(cb)cb();return}
+ if(document.getElementById('gsi'))return;
+ var sc=document.createElement('script');sc.id='gsi';sc.src='https://accounts.google.com/gsi/client';
+ sc.onload=()=>{if(cb)cb()};sc.onerror=()=>{sc.remove();toast(B('No se pudo conectar con Google','Could not reach Google'))};document.head.appendChild(sc)}
+/* Abre el selector de cuentas de Google (popup) y devuelve la cuenta elegida */
+function gAsk(cid){
+ gTC=gTC||google.accounts.oauth2.initTokenClient({client_id:cid,scope:'openid profile email',
+  callback:r=>{if(!r.access_token)return toast(B('No se pudo iniciar con Google','Google sign-in failed'));
+   fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+r.access_token}}).then(x=>x.json()).then(j=>googleOk(j.sub,j.given_name||j.name||'Google')).catch(()=>toast('Error'))},
+  error_callback:()=>toast(B('Inicio cancelado o bloqueado','Sign-in cancelled or blocked'))});
+ gTC.requestAccessToken({prompt:'select_account'})}
 function googleGo(){
- if(!GOOGLE_CLIENT_ID)return mdShow(`<h3>Google</h3><p>${B('El inicio real con Google necesita un Client ID de Google Cloud y alojar la app en https. Mientras tanto puedes entrar en modo demostración (sin cuenta real de Google).','Real Google sign-in needs a Google Cloud Client ID and https hosting. Meanwhile you can use demo mode (no real Google account).')}</p><button class="btn" onclick="mdHide();googleOk('demo','Google')">${B('Entrar en modo demo','Enter demo mode')}</button>`);
- var sc=document.createElement('script');sc.src='https://accounts.google.com/gsi/client';
- sc.onload=()=>{google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:r=>{try{var j=JSON.parse(decodeURIComponent(escape(atob(r.credential.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));googleOk(j.sub,j.given_name||j.name||'Google')}catch(e){toast('Error')}}});google.accounts.id.prompt()};
- sc.onerror=()=>toast(B('No se pudo conectar con Google','Could not reach Google'));document.head.appendChild(sc)}
+ var cid=gcid();
+ if(!cid)return mdShow(`<h3>Google</h3><p>${B('Para entrar con tu cuenta real de Google pega aquí el Client ID de Google Cloud (la app debe abrirse desde https o localhost). También puedes probar el modo demostración.','To use your real Google account paste your Google Cloud Client ID here (the app must be opened from https or localhost). You can also try demo mode.')}</p><input id="gc" class="fi" placeholder="Client ID (…apps.googleusercontent.com)" autocapitalize="none"><button class="btn" onclick="gSave()">${B('Guardar y continuar','Save and continue')}</button><button class="btn g" style="margin-top:10px" onclick="gDemo()">${B('Modo demostración','Demo mode')}</button>`);
+ if(window.google&&google.accounts&&google.accounts.oauth2)gAsk(cid);
+ else{toast(B('Conectando con Google… toca de nuevo','Connecting to Google… tap again'));gLoad()}}
+function gSave(){var v=$('#gc').value.trim();if(!v)return;gTC=null;try{localStorage.setItem('says_gcid',v)}catch(e){}mdHide();googleGo()}
+function gDemo(){mdShow(`<h3>${B('Modo demostración','Demo mode')}</h3><p class="mu">${B('No es una cuenta real de Google: solo guarda este nombre en este teléfono.','Not a real Google account: it only saves this name on this phone.')}</p><input id="gn" class="fi" placeholder="${B('Tu nombre o correo','Your name or email')}" autocapitalize="none"><button class="btn" onclick="var n=$('#gn').value.trim();if(n){mdHide();googleOk('demo:'+n.toLowerCase(),n.split('@')[0])}">${B('Entrar','Continue')}</button>`)}
 function enter(uid,name){USER=name;loadS(uid);document.documentElement.dataset.theme=S.theme;document.documentElement.lang=S.lang;if(S.ans&&S.start)startApp();else startOb()}
 function outGo(){AU.g=null;saveAu();USER=null;KEY=null;S=DEF();document.documentElement.dataset.theme='xmas';lgMode='in';loginR()}
 
@@ -359,7 +375,7 @@ function outGo(){AU.g=null;saveAu();USER=null;KEY=null;S=DEF();document.document
 
 /* ================= ARRANQUE ================= */
 document.documentElement.dataset.theme=S.theme;
-if(AU.g)enter('g:'+AU.g.id,AU.g.name);else loginR();
+if(AU.g&&!(String(AU.g.id).indexOf('demo')==0&&gcid()))enter('g:'+AU.g.id,AU.g.name);else loginR(); /* una sesión demo se descarta si ya hay Client ID real */
 /* Splash: visible 3 s y luego sale con zoom + desvanecido */
 setTimeout(()=>$('#sp').classList.add('out'),3000);setTimeout(()=>$('#sp').remove(),4000);
 </script></body></html>
